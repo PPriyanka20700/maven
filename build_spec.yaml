@@ -1,9 +1,5 @@
 version: 0.1
 component: build
-timeoutInSeconds: 600
-
-shell: bash
-
 steps:
   - type: Command
     name: Install Dependencies
@@ -11,16 +7,11 @@ steps:
       mvn clean install -DskipTests
 
   - type: Command
-    name: Run Regression Tests
+    name: Regression Testing
     command: |
       mvn test
 
   - type: Command
-    name: Package Application
+    name: Package
     command: |
       mvn package
-
-artifacts:
-  - name: app
-    type: archive
-    location: target
